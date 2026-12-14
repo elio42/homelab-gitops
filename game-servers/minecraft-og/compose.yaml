@@ -1,6 +1,6 @@
 services:
   minecraft-og:
-    image: itzg/minecraft-server:0.0.0
+    image: itzg/minecraft-server:1.13.0@sha256:d43f7bf9a9fdc9e1376a9f30a8fa11cd6afce662e7d84134b429548b07536f78
     container_name: minecraft-og
     restart: unless-stopped
     tty: true
