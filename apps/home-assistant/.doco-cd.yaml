@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+name: home-assistant
+# Once you create secrets in OpenBao at kv:secret:apps/home-assistant, uncomment below:
+# external_secrets_paths:
+#   - path: kv:secret:apps/home-assistant

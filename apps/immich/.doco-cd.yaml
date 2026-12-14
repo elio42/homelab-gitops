@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+name: immich
+# Nested env_files replaces the parent list in doco-cd, so include ../../homelab.env first.
+env_files:
+  - ../../homelab.env
+  - immich.env
+# Fetches all keys from the `apps/immich` secret in OpenBao's `secret` KV v2 engine (e.g., DB_PASSWORD)
+external_secrets_paths:
+  - path: kv:secret:apps/immich

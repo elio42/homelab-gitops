@@ -1,0 +1,21 @@
+services:
+  space-engineers:
+    image: devidian/spaceengineers:winestaging
+    container_name: space-engineers
+    restart: unless-stopped
+    volumes:
+      - ${CONTAINER_DIR:?}/game-servers/space-engineers/plugins:/appdata/space-engineers/plugins:Z
+      - ${CONTAINER_DIR:?}/game-servers/space-engineers/instances:/appdata/space-engineers/instances:Z
+      - ${CONTAINER_DIR:?}/game-servers/space-engineers/dedicated:/appdata/space-engineers/SpaceEngineersDedicated:Z
+      - ${CONTAINER_DIR:?}/game-servers/space-engineers/steamcmd:/root/.steam:Z
+    ports:
+      - target: 27016
+        published: 27016
+        protocol: udp
+        mode: host
+    environment:
+      - TZ=${TZ:?}
+      - WINEDEBUG=-all
+      - INSTANCE_NAME=service_01
+      - PUBLIC_IP=${PUBLIC_IP:?PUBLIC_IP must be set in OpenBao (secret/game-servers/space-engineers)}
+      # public ip required for healthcheck

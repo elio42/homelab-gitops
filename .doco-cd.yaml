@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+# Infra stacks set their own depends_on in infra/<stack>/.doco-cd.yaml.
+working_dir: infra
+env_files:
+  - ../../homelab.env
+auto_discovery:
+  enabled: true
+  depth: 1
+  delete: true
+  remove_volumes: true
+---
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+working_dir: apps
+env_files:
+  - ../../homelab.env
+depends_on: [npm]
+auto_discovery:
+  enabled: true
+  depth: 1
+  delete: true
+  remove_volumes: true
+---
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+working_dir: game-servers
+env_files:
+  - ../../homelab.env
+depends_on: [npm]
+auto_discovery:
+  enabled: true
+  depth: 1
+  delete: true
+  remove_volumes: true
+---
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+working_dir: dev
+env_files:
+  - ../../homelab.env
+depends_on: [npm]
+auto_discovery:
+  enabled: true
+  depth: 1
+  delete: true
+  remove_volumes: true

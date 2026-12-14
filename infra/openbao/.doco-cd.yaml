@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+name: openbao
+# OpenBao serves the secrets of every other stack, so it depends on nothing.

@@ -1,0 +1,176 @@
+apps/bittorrent:
+  vpn:
+    image: qmcgaw/gluetun
+    kind: docs
+    raw: https://raw.githubusercontent.com/qdm12/gluetun/master/README.md
+    page: https://github.com/qdm12/gluetun#setup
+    see_also:
+      - https://github.com/qdm12/gluetun-wiki/blob/main/setup/providers/protonvpn.md
+      - https://github.com/qdm12/gluetun-wiki/blob/main/setup/advanced/vpn-port-forwarding.md
+      - https://github.com/qdm12/gluetun-wiki/blob/main/setup/connect-a-container-to-gluetun.md
+  transmission:
+    image: lscr.io/linuxserver/transmission
+    kind: docs
+    raw: https://raw.githubusercontent.com/linuxserver/docker-transmission/master/README.md
+    page: https://docs.linuxserver.io/images/docker-transmission
+
+apps/home-assistant:
+  home-assistant:
+    image: ghcr.io/home-assistant/home-assistant
+    kind: docs
+    raw: https://raw.githubusercontent.com/home-assistant/home-assistant.io/current/source/_includes/installation/container/compose.md
+    page: https://www.home-assistant.io/installation/linux/#install-home-assistant-container
+  esphome:
+    image: ghcr.io/esphome/esphome
+    kind: docs
+    raw: https://raw.githubusercontent.com/esphome/esphome-docs/current/src/content/docs/install/docker.mdx
+    page: https://esphome.io/install/docker/
+
+apps/homepage:
+  image: ghcr.io/gethomepage/homepage
+  kind: docs
+  raw: https://raw.githubusercontent.com/gethomepage/homepage/main/docs/installation/docker.md
+  page: https://gethomepage.dev/installation/docker/
+
+apps/immich:
+  image: ghcr.io/immich-app/immich-server  # + immich-machine-learning, valkey, immich-app/postgres
+  kind: file
+  raw: https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml
+  env: https://github.com/immich-app/immich/releases/latest/download/example.env
+  page: https://docs.immich.app/install/docker-compose
+
+apps/jellyfin:
+  image: jellyfin/jellyfin
+  kind: docs
+  raw: https://raw.githubusercontent.com/jellyfin/jellyfin.org/master/docs/general/installation/_container-docker-compose.md
+  page: https://jellyfin.org/docs/general/installation/container/
+
+apps/media-management:
+  vpn:
+    image: qmcgaw/gluetun
+    kind: docs
+    raw: https://raw.githubusercontent.com/qdm12/gluetun/master/README.md
+    page: https://github.com/qdm12/gluetun#setup
+    see_also:
+      - https://github.com/qdm12/gluetun-wiki/blob/main/setup/providers/protonvpn.md
+      - https://github.com/qdm12/gluetun-wiki/blob/main/setup/connect-a-container-to-gluetun.md
+  seerr:
+    image: ghcr.io/seerr-team/seerr
+    kind: docs
+    raw: https://raw.githubusercontent.com/seerr-team/seerr/develop/docs/getting-started/docker.mdx
+    page: https://docs.seerr.dev/getting-started/docker
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr
+    kind: docs
+    raw: https://raw.githubusercontent.com/linuxserver/docker-prowlarr/master/README.md
+    page: https://docs.linuxserver.io/images/docker-prowlarr
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr
+    kind: file
+    raw: https://raw.githubusercontent.com/FlareSolverr/FlareSolverr/master/docker-compose.yml
+    page: https://github.com/FlareSolverr/FlareSolverr/blob/master/docker-compose.yml
+  sonarr:
+    image: lscr.io/linuxserver/sonarr
+    kind: docs
+    raw: https://raw.githubusercontent.com/linuxserver/docker-sonarr/master/README.md
+    page: https://docs.linuxserver.io/images/docker-sonarr
+  radarr:
+    image: lscr.io/linuxserver/radarr
+    kind: docs
+    raw: https://raw.githubusercontent.com/linuxserver/docker-radarr/master/README.md
+    page: https://docs.linuxserver.io/images/docker-radarr
+
+apps/open-webui:
+  image: ghcr.io/open-webui/open-webui
+  kind: file
+  raw: https://raw.githubusercontent.com/open-webui/open-webui/main/docker-compose.yaml
+  page: https://github.com/open-webui/open-webui/blob/main/docker-compose.yaml
+  see_also:
+    - https://docs.openwebui.com/getting-started/quick-start/  # image variants incl. -slim
+
+apps/synapse:
+  image: matrixdotorg/synapse
+  kind: file
+  raw: https://raw.githubusercontent.com/element-hq/synapse/develop/contrib/docker/docker-compose.yml
+  page: https://github.com/element-hq/synapse/blob/develop/contrib/docker/docker-compose.yml
+  see_also:
+    - https://github.com/element-hq/synapse/blob/develop/docker/README.md  # env vars (UID/GID, SYNAPSE_CONFIG_PATH)
+
+apps/upsnap:
+  image: ghcr.io/seriousm4x/upsnap
+  kind: file
+  raw: https://raw.githubusercontent.com/seriousm4x/UpSnap/master/docker-compose.yml
+  page: https://github.com/seriousm4x/UpSnap/blob/master/docker-compose.yml
+
+dev/jellyfin-dev:
+  image: jellyfin/jellyfin
+  kind: docs
+  raw: https://raw.githubusercontent.com/jellyfin/jellyfin.org/master/docs/general/installation/_container-docker-compose.md
+  page: https://jellyfin.org/docs/general/installation/container/
+
+game-servers/ark-ascended:
+  image: sknnr/ark-ascended-server
+  kind: file
+  raw: https://raw.githubusercontent.com/jsknnr/ark-ascended-server/main/container/compose.yaml
+  page: https://github.com/jsknnr/ark-ascended-server
+
+game-servers/minecraft-og:
+  image: itzg/minecraft-server
+  kind: docs  # no standalone raw file; the docs index and README carry the sample
+  page: https://docker-minecraft-server.readthedocs.io/en/latest/
+  see_also:
+    - https://github.com/itzg/docker-minecraft-server
+
+game-servers/satisfactory:
+  image: robtme/satisfactory-server
+  kind: file
+  raw: https://raw.githubusercontent.com/wolveix/satisfactory-server/main/docker-compose.yml
+  page: https://github.com/wolveix/satisfactory-server
+
+game-servers/space-engineers:
+  image: devidian/spaceengineers
+  kind: docs  # the repo's docker-compose.yml is a local build file; the README example is the reference
+  page: https://github.com/Devidian/docker-spaceengineers#docker-compose-example
+
+infra/authentik:
+  image: ghcr.io/goauthentik/server  # + postgres
+  kind: file  # generated file with alphabetically sorted keys
+  raw: https://goauthentik.io/docker-compose.yml
+  page: https://docs.goauthentik.io/install-config/install/docker-compose/
+
+infra/backup:
+  image: ghcr.io/elio42/homelab-backup
+  kind: none  # own image built from infra/backup/image
+
+infra/doco-cd:
+  image: ghcr.io/kimdre/doco-cd
+  kind: file
+  raw: https://raw.githubusercontent.com/kimdre/doco-cd/main/docker-compose.yml
+  page: https://github.com/kimdre/doco-cd/blob/main/docker-compose.yml
+  see_also:
+    - https://doco.cd/latest/External-Secrets/Openbao/
+    - https://doco.cd/latest/App-Settings/
+
+infra/gotify:
+  image: gotify/server
+  kind: docs  # no compose file in the repo
+  page: https://gotify.net/docs/install
+
+infra/npm:
+  image: jc21/nginx-proxy-manager
+  kind: docs
+  raw: https://raw.githubusercontent.com/NginxProxyManager/nginx-proxy-manager/develop/docs/src/setup/index.md
+  page: https://nginxproxymanager.com/setup/
+
+infra/openbao:
+  image: openbao/openbao
+  kind: none  # docs cover images and configuration only
+  page: https://openbao.org/docs/install/
+  see_also:
+    - https://openbao.org/docs/configuration/
+
+infra/samba:
+  image: ghcr.io/servercontainers/samba
+  kind: file
+  raw: https://raw.githubusercontent.com/ServerContainers/samba/master/docker-compose.yml
+  page: https://github.com/ServerContainers/samba

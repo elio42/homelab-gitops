@@ -1,0 +1,22 @@
+services:
+  openbao:
+    image: openbao/openbao:2.7.3@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9
+    container_name: openbao
+    restart: unless-stopped
+    command: server
+    mem_swappiness: 0
+    environment:
+      TZ: ${TZ:?}
+    ports:
+      - "8200:8200"
+    volumes:
+      - ./config.hcl:/openbao/config/config.hcl:ro,Z
+      - /run/openbao/unseal.key:/openbao/unseal.key:ro
+      - ${CONTAINER_DIR:?}/infra/openbao/data:/openbao/file:Z
+      - ${CONTAINER_DIR:?}/infra/openbao/logs:/openbao/logs:Z
+    networks:
+      - openbao
+
+networks:
+  openbao:
+    name: openbao

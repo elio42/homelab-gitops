@@ -1,0 +1,15 @@
+services:
+  upsnap:
+    cap_add:
+      - NET_RAW
+    cap_drop:
+      - ALL
+    container_name: upsnap
+    image: ghcr.io/seriousm4x/upsnap:5.7.3@sha256:e01e61ac6bfbf34a2003364e1499faf2da0fba0a485e0f4b31c49b6576b95e9d
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ${CONTAINER_DIR:?}/apps/upsnap/data:/app/pb_data:Z
+    environment:
+      - TZ=${TZ:?}
+      - UPSNAP_SCAN_RANGE=192.168.0.0/24 # Scan range is used for device discovery on local network

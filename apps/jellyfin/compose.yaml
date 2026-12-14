@@ -1,0 +1,18 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:10.11.11@sha256:aefb67e6a7ff1debdd154a78a7bbb780fd0c873d8639210a7f6a2016ad2b35db
+    container_name: jellyfin
+    user: "${APP_UID:?}:${APP_GID:?}"
+    volumes:
+      - ${CONTAINER_DIR:?}/apps/jellyfin/config:/config:Z
+      - ${CONTAINER_DIR:?}/apps/jellyfin/cache:/cache:Z
+      - ${STORAGE_DIR:?}/Jellyfin_Media:/media:z
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:?}
+    networks:
+      - jellyfin
+
+networks:
+  jellyfin:
+    external: true

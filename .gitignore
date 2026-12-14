@@ -1,0 +1,5 @@
+# Local environment files may hold secrets (e.g. infra/authentik/.env).
+# App stacks use *.env files (e.g. immich.env) that contain no secrets and stay tracked.
+.env
+__pycache__/
+CLAUDE.md

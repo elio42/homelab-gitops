@@ -1,0 +1,101 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "pinDigests": true,
+  "prHourlyLimit": 0,
+  "automergeType": "pr",
+  "internalChecksFilter": "flexible",
+  "packageRules": [
+    {
+      "description": "Automerge patch and digest updates after 3-day soak period",
+      "matchUpdateTypes": [
+        "patch",
+        "digest"
+      ],
+      "automerge": true,
+      "minimumReleaseAge": "1 days"
+    },
+    {
+      "description": "Automerge minor updates after 7-day soak period",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "automerge": true,
+      "minimumReleaseAge": "2 days"
+    },
+    {
+      "description": "Never automerge major updates (always require manual PR review)",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Never automerge major and minor updates for critical infrastructure (infra/)",
+      "matchFileNames": [
+        "infra/**"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "automerge": false,
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Immediately pin SHA256 digests directly to main",
+      "matchUpdateTypes": [
+        "pinDigest"
+      ],
+      "automerge": true,
+      "ignoreTests": true,
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Immediately upgrade and pin new/placeholder dependencies directly to main",
+      "matchCurrentVersion": "/^0\\.0\\.0$/",
+      "separateMajorMinor": false,
+      "automerge": true,
+      "ignoreTests": true,
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Immich server and machine-learning must share one release: group them and never automerge",
+      "matchPackageNames": [
+        "ghcr.io/immich-app/immich-server",
+        "ghcr.io/immich-app/immich-machine-learning"
+      ],
+      "groupName": "immich",
+      "separateMajorMinor": false,
+      "automerge": false
+    },
+    {
+      "description": "Never automerge the Immich-coupled Postgres image (DB compatibility is release-specific)",
+      "matchPackageNames": [
+        "ghcr.io/immich-app/postgres"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "authentik's Postgres stays on upstream's major/variant (16-alpine): never propose tag updates, only digest refreshes",
+      "matchFileNames": [
+        "infra/authentik/**"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/(^|/)postgres$/"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch"
+      ],
+      "enabled": false
+    }
+  ]
+}
