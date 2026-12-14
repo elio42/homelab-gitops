@@ -1,0 +1,19 @@
+services:
+  gotify:
+    image: gotify/server:0.0.0
+    container_name: gotify
+    restart: unless-stopped
+    user: "${APP_UID:?}:${APP_GID:?}"
+    ports:
+      - "9875:80"
+    environment:
+      TZ: ${TZ:?}
+      GOTIFY_DEFAULTUSER_PASS: ${GOTIFY_DEFAULTUSER_PASS:?GOTIFY_DEFAULTUSER_PASS must be set in OpenBao (secret/infra/gotify)}
+    volumes:
+      - ${CONTAINER_DIR:?}/infra/gotify/data:/app/data:Z
+    networks:
+      - gotify
+
+networks:
+  gotify:
+    name: gotify

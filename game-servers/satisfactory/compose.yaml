@@ -1,0 +1,24 @@
+services:
+  satisfactory:
+    container_name: satisfactory
+    hostname: satisfactory
+    image: robtme/satisfactory-server:0.0.0
+    ports:
+      - "7777:7777/tcp"
+      - "7777:7777/udp"
+      - "8888:8888/tcp"
+    volumes:
+      - ${CONTAINER_DIR:?}/game-servers/satisfactory/config:/config:Z
+    environment:
+      - TZ=${TZ:?}
+      - MAXPLAYERS=8
+      - PUID=${APP_UID:?}
+      - PGID=${APP_GID:?}
+      - STEAMBETA=false
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          memory: 6G
+        limits:
+          memory: 10G

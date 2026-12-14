@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+name: npm
+# npm joins the networks these stacks own, so they must exist first.
+depends_on: [openbao, gotify, authentik]

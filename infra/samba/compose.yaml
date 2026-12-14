@@ -1,0 +1,47 @@
+services:
+  samba:
+    image: ghcr.io/servercontainers/samba:smbd-only-latest@sha256:31b90ea7fe3258d30fccd971c85743b92694605f4b43dc8a4df23a202fced06a
+    container_name: samba
+    restart: unless-stopped
+    security_opt:
+      - label=disable
+    ports:
+      - "445:445"
+    environment:
+      TZ: ${TZ:?}
+      # uncomment to enable fail fast (currently only fails fast if there are conflicts/errors during user/group creation)
+      FAIL_FAST: 1
+      DISABLE_FRUIT_DEFAULTS: 1
+
+      ACCOUNT_elio: ${SAMBA_PASS:?SAMBA_PASS must be set in OpenBao (secret/infra/samba)}
+      UID_elio: 1000
+
+      SAMBA_VOLUME_CONFIG_data: |
+        [Data]
+        path = /shares/data
+        valid users = elio
+        guest ok = no
+        read only = no
+        browseable = yes
+        map archive = no
+        vfs objects = recycle
+        recycle:repository = .recycle
+        recycle:keeptree = yes
+        recycle:versions = yes
+
+      SAMBA_VOLUME_CONFIG_containers: |
+        [Containers]
+        path = /shares/containers
+        valid users = elio
+        guest ok = no
+        read only = no
+        browseable = yes
+        force user = root
+        inherit owner = yes
+        create mask = 0666
+        force create mode = 0666
+        directory mask = 0777
+        force directory mode = 0777
+    volumes:
+      - ${STORAGE_DIR:?}/Data:/shares/data
+      - ${CONTAINER_DIR:?}:/shares/containers

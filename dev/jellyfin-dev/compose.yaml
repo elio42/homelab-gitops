@@ -1,0 +1,14 @@
+services:
+  jellyfin-dev:
+    image: jellyfin/jellyfin:0.0.0
+    container_name: jellyfin-dev
+    user: "${APP_UID:?}:${APP_GID:?}"
+    ports:
+      - "8098:8096"
+    volumes:
+      - ${CONTAINER_DIR:?}/dev/jellyfin-dev/config:/config:Z
+      - ${CONTAINER_DIR:?}/dev/jellyfin-dev/cache:/cache:Z
+      - ${STORAGE_DIR:?}/Jellyfin_Media:/media:z
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:?}

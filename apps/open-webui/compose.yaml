@@ -1,0 +1,19 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:0.0.0
+    container_name: open-webui
+    volumes:
+      - ${CONTAINER_DIR:?}/apps/open-webui/data:/app/backend/data:Z
+    environment:
+      - 'TZ=${TZ:?}'
+      - 'OLLAMA_BASE_URL=http://192.168.0.100:11434'
+      - 'WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:?WEBUI_SECRET_KEY must be set in OpenBao (secret/apps/open-webui)}'
+      - 'ENABLE_RAG_LOCAL_MODELS=False'
+      - 'ENABLE_LOCAL_WHISPER=False'
+    restart: unless-stopped
+    networks:
+      - open-webui
+
+networks:
+  open-webui:
+    external: true

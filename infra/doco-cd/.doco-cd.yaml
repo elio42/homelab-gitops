@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+name: doco-cd
+# doco-cd manages itself (SELF_UPDATE_ENABLED); it depends on nothing so it always deploys.

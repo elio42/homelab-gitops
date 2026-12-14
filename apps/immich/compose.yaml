@@ -1,0 +1,78 @@
+services:
+  # Immich pinning rule: `server` and `machine-learning` MUST always carry the exact same release tag. They are pinned here (not via IMMICH_VERSION) so Renovate can manage them, and grouped in renovate.json so they move together.
+  server:
+    container_name: immich-server
+    image: ghcr.io/immich-app/immich-server:0.0.0
+    # extends:
+    #   file: hwaccel.transcoding.yml
+    #   service: cpu # set to one of [nvenc, quicksync, rkmpp, vaapi, vaapi-wsl] for accelerated transcoding
+    volumes:
+      - ${STORAGE_DIR:?}/Immich:/data:Z
+      - /etc/localtime:/etc/localtime:ro
+    env_file:
+      - immich.env
+    environment:
+      TZ: ${TZ:?}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in OpenBao (secret/apps/immich)}
+    depends_on:
+      - cache
+      - database
+    restart: unless-stopped
+    healthcheck:
+      disable: false
+    networks:
+      - immich
+      - default
+
+  machine-learning:
+    container_name: immich-machine-learning
+    # For hardware acceleration, add one of -[armnn, cuda, rocm, openvino, rknn] to the image tag.
+    # Example tag: <same-version-as-server>-cuda
+    # Match the `server` tag above. Version is Renovate-managed (grouped with the server image).
+    image: ghcr.io/immich-app/immich-machine-learning:0.0.0
+    # extends: # uncomment this section for hardware acceleration - see https://immich.app/docs/features/ml-hardware-acceleration
+    #   file: hwaccel.ml.yml
+    #   service: cpu # set to one of [armnn, cuda, rocm, openvino, openvino-wsl, rknn] for accelerated inference - use the `-wsl` version for WSL2 where applicable
+    volumes:
+      - ${CACHE_DIR:?}/apps/immich/model-cache:/cache:Z
+    env_file:
+      - immich.env
+    environment:
+      TZ: ${TZ:?}
+      # Upgrade later
+      # MACHINE_LEARNING_MODEL_REVISION: v2
+    restart: unless-stopped
+    healthcheck:
+      disable: false
+
+  cache:
+    container_name: immich-cache
+    image: docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
+    environment:
+      TZ: ${TZ:?}
+    healthcheck:
+      test: redis-cli ping | grep -q PONG || exit 1
+    restart: unless-stopped
+
+  database:
+    container_name: immich-database
+    # Release-coupled DB image: upgrade only together with an Immich release that documents it (never automerged in renovate.json).
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    environment:
+      TZ: ${TZ:?}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in OpenBao (secret/apps/immich)}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_DB: ${DB_DATABASE_NAME}
+      POSTGRES_INITDB_ARGS: '--data-checksums'
+      # Uncomment the DB_STORAGE_TYPE: 'HDD' var if your database isn't stored on SSDs
+      # DB_STORAGE_TYPE: 'HDD'
+    volumes:
+      - ${CONTAINER_DIR:?}/apps/immich/db-data:/var/lib/postgresql/data:Z
+    shm_size: 128mb
+    restart: unless-stopped
+    healthcheck:
+      disable: false
+
+networks:
+  immich:
+    external: true

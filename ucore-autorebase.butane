@@ -1,0 +1,138 @@
+variant: fcos
+version: 1.4.0
+passwd:
+  users:
+    - name: core
+      ssh_authorized_keys:
+        - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDnZAA58mzOEF2/x8FrAKHSucPoy3uIHX5KO1GlE54VH eliok@desktop-eliok"
+      password_hash: "---"
+    # Identity used for non-root containers
+    - name: apps
+      uid: 2000
+      primary_group: apps
+      no_create_home: true
+      shell: /sbin/nologin
+  groups:
+    - name: apps
+      gid: 2000
+storage:
+  directories:
+    - path: /etc/ucore-autorebase
+      mode: 0754
+    - path: /etc/openbao
+      mode: 0755
+    - path: /etc/doco-cd
+      mode: 0700
+    - path: /etc/doco-cd/secrets
+      mode: 0755
+  links:
+    - path: /etc/localtime
+      target: ../usr/share/zoneinfo/Europe/Zurich
+      overwrite: true
+  files:
+    - path: /etc/hostname
+      mode: 0644
+      contents:
+        inline: homelab42
+    - path: /etc/vconsole.conf
+      mode: 0644
+      contents:
+        inline: |
+          KEYMAP=sg
+    - path: /etc/sudoers.d/coreos-sudo-group
+      mode: 0440
+      overwrite: true
+      contents:
+        inline: |
+          %sudo ALL=(ALL) ALL
+    # Prevent privilege escalation in containers:
+    - path: /etc/docker/daemon.json
+      mode: 0644
+      overwrite: true
+      contents:
+        inline: |
+          {
+            "no-new-privileges": true
+          }
+    - path: /etc/doco-cd/secrets/openbao-token
+      mode: 0644
+      contents:
+        inline: "uninitialized"
+systemd:
+  units:
+    - name: docker.service
+      enabled: false
+      dropins:
+        - name: 10-data-mount.conf
+          contents: |
+            [Unit]
+            BindsTo=var-mnt-ssd\x2dcontainer.mount
+            After=var-mnt-ssd\x2dcontainer.mount
+    - name: docker.socket
+      dropins:
+        - name: 10-data-mount.conf
+          contents: |
+            [Unit]
+            BindsTo=var-mnt-ssd\x2dcontainer.mount
+            After=var-mnt-ssd\x2dcontainer.mount
+    - name: var-mnt-ssd\x2dcontainer.mount
+      dropins:
+        - name: 10-start-docker.conf
+          contents: |
+            [Unit]
+            Wants=docker.service
+    - name: cockpit.service
+      enabled: true
+    - name: openbao-tpm-unseal.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=Decrypt OpenBao unseal key from TPM 2.0 into RAM
+        After=tpm2.target
+        Before=docker.service
+        ConditionPathExists=/etc/openbao/unseal.key.cred
+        [Service]
+        Type=oneshot
+        RemainAfterExit=yes
+        RuntimeDirectory=openbao
+        ExecStart=/usr/bin/systemd-creds decrypt --name=openbao-unseal /etc/openbao/unseal.key.cred /run/openbao/unseal.key
+        ExecStartPost=/usr/bin/chmod 0444 /run/openbao/unseal.key
+        ExecStartPost=/usr/bin/chcon -t container_file_t /run/openbao/unseal.key
+        [Install]
+        WantedBy=multi-user.target
+    - name: ucore-unsigned-autorebase.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=uCore autorebase to unsigned OCI and reboot
+        ConditionPathExists=!/etc/ucore-autorebase/unverified
+        ConditionPathExists=!/etc/ucore-autorebase/signed
+        After=network-online.target
+        Wants=network-online.target
+        [Service]
+        Type=oneshot
+        StandardOutput=journal+console
+        ExecStart=/usr/bin/rpm-ostree rebase --bypass-driver ostree-unverified-registry:ghcr.io/ublue-os/ucore:stable
+        ExecStart=/usr/bin/touch /etc/ucore-autorebase/unverified
+        ExecStart=/usr/bin/systemctl disable ucore-unsigned-autorebase.service
+        ExecStart=/usr/bin/systemctl reboot
+        [Install]
+        WantedBy=multi-user.target
+    - name: ucore-signed-autorebase.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=uCore autorebase to signed OCI and reboot
+        ConditionPathExists=/etc/ucore-autorebase/unverified
+        ConditionPathExists=!/etc/ucore-autorebase/signed
+        After=network-online.target
+        Wants=network-online.target
+        [Service]
+        Type=oneshot
+        StandardOutput=journal+console
+        ExecStart=/usr/bin/rpm-ostree rebase --bypass-driver ostree-image-signed:docker://ghcr.io/ublue-os/ucore:stable
+        ExecStart=/usr/bin/touch /etc/ucore-autorebase/signed
+        ExecStart=/usr/bin/systemctl disable ucore-signed-autorebase.service
+        ExecStart=/usr/bin/systemctl reboot
+        [Install]
+        WantedBy=multi-user.target

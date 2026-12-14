@@ -1,0 +1,19 @@
+services:
+  minecraft-og:
+    image: itzg/minecraft-server:0.0.0
+    container_name: minecraft-og
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - "25585:25565"
+    environment:
+      TZ: ${TZ:?}
+      EULA: "TRUE"
+      MEMORY: "4G"
+      VERSION: "1.20.1"
+      TYPE: "FABRIC"
+      UID: ${APP_UID:?}
+      GID: ${APP_GID:?}
+    volumes:
+      - ${CONTAINER_DIR:?}/game-servers/minecraft-og/data:/data:Z

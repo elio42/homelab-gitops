@@ -1,0 +1,18 @@
+services:
+  synapse:
+    image: matrixdotorg/synapse:0.0.0
+    container_name: synapse
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:?}
+      - SYNAPSE_CONFIG_PATH=/data/homeserver.yaml
+      - UID=${APP_UID:?}
+      - GID=${APP_GID:?}
+    volumes:
+      - ${CONTAINER_DIR:?}/apps/synapse/data:/data:Z
+    networks:
+      - synapse
+
+networks:
+  synapse:
+    external: true
