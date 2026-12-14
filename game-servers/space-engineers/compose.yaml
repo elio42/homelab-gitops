@@ -1,6 +1,6 @@
 services:
   space-engineers:
-    image: devidian/spaceengineers:winestaging
+    image: devidian/spaceengineers:winestaging@sha256:ad2c5b512d1b98d3aaf050fc9e36af88ed1d8c5b7de5fc9021f01cc9c003db1b
     container_name: space-engineers
     restart: unless-stopped
     volumes:
