@@ -90,7 +90,7 @@ services:
         condition: service_healthy
 
   radarr:
-    image: lscr.io/linuxserver/radarr:0.0.0
+    image: lscr.io/linuxserver/radarr:7.0.3@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
     container_name: media-management-radarr
     network_mode: "service:vpn"
     environment:
