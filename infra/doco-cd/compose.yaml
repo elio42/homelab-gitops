@@ -10,8 +10,8 @@ services:
       TZ: ${TZ:?}
       SELF_UPDATE_ENABLED: "true"
       POLL_CONFIG: |
-        - url: https://github.com/elio42/homelab.git
-          reference: refs/heads/main
+        - url: https://github.com/elio42/homelab-gitops.git
+          reference: refs/heads/vm-test
           interval: 60
       SECRET_PROVIDER: openbao
       SECRET_PROVIDER_SITE_URL: http://host.docker.internal:8200

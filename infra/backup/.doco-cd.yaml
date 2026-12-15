@@ -3,3 +3,4 @@ name: backup
 depends_on: [openbao]
 external_secrets_paths:
   - path: kv:secret:infra/backup
+destroy: true

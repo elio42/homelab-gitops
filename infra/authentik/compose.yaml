@@ -18,7 +18,7 @@ services:
       - ${CONTAINER_DIR:?}/infra/authentik/database:/var/lib/postgresql/data:Z
 
   server:
-    image: ghcr.io/goauthentik/server:0.0.0
+    image: ghcr.io/goauthentik/server:2026.11.0
     container_name: authentik-server
     restart: unless-stopped
     command: server
@@ -43,7 +43,7 @@ services:
       - default
 
   worker:
-    image: ghcr.io/goauthentik/server:0.0.0
+    image: ghcr.io/goauthentik/server:2026.11.0
     container_name: authentik-worker
     restart: unless-stopped
     command: worker
