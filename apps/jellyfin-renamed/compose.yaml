@@ -4,8 +4,8 @@ services:
     container_name: jellyfin
     user: "${APP_UID:?}:${APP_GID:?}"
     volumes:
-      - ${CONTAINER_DIR:?}/apps/jellyfin-renamed/config:/config:Z
-      - ${CONTAINER_DIR:?}/apps/jellyfin-renamed/cache:/cache:Z
+      - ${CONTAINER_DIR:?}/apps/jellyfin/config:/config:Z
+      - ${CONTAINER_DIR:?}/apps/jellyfin/cache:/cache:Z
       - ${STORAGE_DIR:?}/Jellyfin_Media:/media:z
     restart: unless-stopped
     environment:
