@@ -1,8 +1,7 @@
 services:
-  # Immich pinning rule: `server` and `machine-learning` MUST always carry the exact same release tag. They are pinned here (not via IMMICH_VERSION) so Renovate can manage them, and grouped in renovate.json so they move together.
   server:
     container_name: immich-server
-    image: ghcr.io/immich-app/immich-server:v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd
+    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
     # extends:
     #   file: hwaccel.transcoding.yml
     #   service: cpu # set to one of [nvenc, quicksync, rkmpp, vaapi, vaapi-wsl] for accelerated transcoding
@@ -27,9 +26,7 @@ services:
   machine-learning:
     container_name: immich-machine-learning
     # For hardware acceleration, add one of -[armnn, cuda, rocm, openvino, rknn] to the image tag.
-    # Example tag: <same-version-as-server>-cuda
-    # Match the `server` tag above. Version is Renovate-managed (grouped with the server image).
-    image: ghcr.io/immich-app/immich-machine-learning:v3.4.2@sha256:739405742a79bd7447227c553bb62ed5491aa36acf00bc667af7f9c93b6fae91
+    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
     # extends: # uncomment this section for hardware acceleration - see https://immich.app/docs/features/ml-hardware-acceleration
     #   file: hwaccel.ml.yml
     #   service: cpu # set to one of [armnn, cuda, rocm, openvino, openvino-wsl, rknn] for accelerated inference - use the `-wsl` version for WSL2 where applicable
@@ -57,7 +54,7 @@ services:
   database:
     container_name: immich-database
     # Release-coupled DB image: upgrade only together with an Immich release that documents it (never automerged in renovate.json).
-    image: ghcr.io/immich-app/postgres:16-vectorchord0.4.3-pgvectors0.2.0@sha256:1a078b237c1d9b420b0ee59147386b4aa60d3a07a8e6a402fc84a57e41b043a4
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:41eacbe83eca995561fe43814fd4891e16e39632806253848efaf04d3c8a8b84
     environment:
       TZ: ${TZ:?}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in OpenBao (secret/apps/immich)}
