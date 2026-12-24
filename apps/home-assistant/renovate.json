@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "/renovate-configs/date-high-risk/renovate(apps/home-assistant, ghcr.io/home-assistant/home-assistant)",
+    "/renovate-configs/date-low-risk/renovate(apps/home-assistant, ghcr.io/esphome/esphome)"
+  ]
+}

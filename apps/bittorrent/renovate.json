@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "/renovate-configs/semver-medium-risk/renovate(apps/bittorrent, qmcgaw/gluetun)",
+    "/renovate-configs/semver-low-risk/renovate(apps/bittorrent, lscr.io/linuxserver/transmission)"
+  ]
+}

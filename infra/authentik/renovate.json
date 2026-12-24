@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "/renovate-configs/date-high-risk/renovate(infra/authentik, ghcr.io/goauthentik/server)"
+  ],
+  "packageRules": [
+    {
+      "description": "authentik's Postgres stays on 16-alpine: a new major needs a dump and restore. Only digest refreshes are proposed.",
+      "matchFileNames": ["infra/authentik/**"],
+      "matchPackageNames": ["docker.io/library/postgres"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "enabled": false
+    }
+  ]
+}

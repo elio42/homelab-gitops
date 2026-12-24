@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "/renovate-configs/semver-high-risk/renovate(infra/backup, ghcr.io/elio42/homelab-backup)",
+    "/renovate-configs/semver-high-risk/renovate(infra/backup, alpine)"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Low-risk date versioning: automerge every update after 5 days. Usage: /renovate-configs/date-low-risk/renovate(<folder>, <image>)",
+  "packageRules": [
+    {
+      "description": "{{arg1}} in {{arg0}}: automerge every update after 5 days",
+      "matchFileNames": ["{{arg0}}/**"],
+      "matchPackageNames": ["{{arg1}}"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+      "automerge": true,
+      "minimumReleaseAge": "5 days"
+    }
+  ]
+}

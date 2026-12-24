@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "/renovate-configs/semver-high-risk/renovate(apps/immich, docker.io/valkey/valkey)",
+    "/renovate-configs/semver-high-risk/renovate(apps/immich, ghcr.io/immich-app/postgres)"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "IMMICH_VERSION in immich.env is the tag for both immich-server and immich-machine-learning",
+      "managerFilePatterns": ["/^apps/immich/immich\\.env$/"],
+      "matchStrings": ["IMMICH_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "ghcr.io/immich-app/immich-server",
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Immich itself (IMMICH_VERSION): never automerge, no downgrades are possible",
+      "matchFileNames": ["apps/immich/**"],
+      "matchPackageNames": ["ghcr.io/immich-app/immich-server"],
+      "automerge": false,
+      "pinDigests": false
+    },
+    {
+      "description": "Immich Postgres: a new major needs a manual data migration, so never propose one",
+      "matchFileNames": ["apps/immich/**"],
+      "matchPackageNames": ["ghcr.io/immich-app/postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}

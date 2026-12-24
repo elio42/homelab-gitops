@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Two-part versions (major.minor, e.g. 12.4): automerge minor and digest after 5 days, never major. Usage: /renovate-configs/major-minor/renovate(<folder>, <image>)",
+  "packageRules": [
+    {
+      "description": "{{arg1}} in {{arg0}}: automerge minor and digest after 5 days",
+      "matchFileNames": ["{{arg0}}/**"],
+      "matchPackageNames": ["{{arg1}}"],
+      "matchUpdateTypes": ["minor", "digest"],
+      "automerge": true,
+      "minimumReleaseAge": "5 days"
+    },
+    {
+      "description": "{{arg1}} in {{arg0}}: never automerge major",
+      "matchFileNames": ["{{arg0}}/**"],
+      "matchPackageNames": ["{{arg1}}"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ]
+}

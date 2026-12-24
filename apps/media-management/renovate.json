@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "/renovate-configs/semver-medium-risk/renovate(apps/media-management, qmcgaw/gluetun)",
+    "/renovate-configs/semver-medium-risk/renovate(apps/media-management, ghcr.io/seerr-team/seerr)",
+    "/renovate-configs/semver-medium-risk/renovate(apps/media-management, lscr.io/linuxserver/prowlarr)",
+    "/renovate-configs/semver-medium-risk/renovate(apps/media-management, ghcr.io/flaresolverr/flaresolverr)",
+    "/renovate-configs/semver-medium-risk/renovate(apps/media-management, lscr.io/linuxserver/sonarr)",
+    "/renovate-configs/semver-medium-risk/renovate(apps/media-management, lscr.io/linuxserver/radarr)"
+  ]
+}

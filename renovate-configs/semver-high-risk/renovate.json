@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "High-risk semver: automerge patch and digest after 7 days, never minor or major. Usage: /renovate-configs/semver-high-risk/renovate(<folder>, <image>)",
+  "packageRules": [
+    {
+      "description": "{{arg1}} in {{arg0}}: automerge patch and digest after 7 days",
+      "matchFileNames": ["{{arg0}}/**"],
+      "matchPackageNames": ["{{arg1}}"],
+      "matchUpdateTypes": ["patch", "digest"],
+      "automerge": true,
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "{{arg1}} in {{arg0}}: never automerge minor or major",
+      "matchFileNames": ["{{arg0}}/**"],
+      "matchPackageNames": ["{{arg1}}"],
+      "matchUpdateTypes": ["minor", "major"],
+      "automerge": false
+    }
+  ]
+}

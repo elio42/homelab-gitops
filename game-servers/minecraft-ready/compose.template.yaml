@@ -1,0 +1,19 @@
+# Template, not deployed: doco-cd auto-discovery only picks up compose.yaml.
+# Rename to compose.yaml to deploy. VERSION is not set, so the server runs the latest Minecraft release.
+services:
+  minecraft:
+    image: itzg/minecraft-server:2026.12.1@sha256:d71916ce6996a920963e385a9b48fb1888a96ca1c430e9a2290404f094d234c1
+    container_name: minecraft
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      TZ: ${TZ:?}
+      EULA: "TRUE"
+      MEMORY: "4G"
+      UID: ${APP_UID:?}
+      GID: ${APP_GID:?}
+    volumes:
+      - ${CONTAINER_DIR:?}/game-servers/minecraft/data:/data:Z

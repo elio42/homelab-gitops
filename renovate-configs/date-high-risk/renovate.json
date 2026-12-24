@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "High-risk date versioning: never automerge. Usage: /renovate-configs/date-high-risk/renovate(<folder>, <image>)",
+  "packageRules": [
+    {
+      "description": "{{arg1}} in {{arg0}}: never automerge",
+      "matchFileNames": ["{{arg0}}/**"],
+      "matchPackageNames": ["{{arg1}}"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+      "automerge": false
+    }
+  ]
+}

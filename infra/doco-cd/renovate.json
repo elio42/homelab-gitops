@@ -1,0 +1,6 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "/renovate-configs/semver-high-risk/renovate(infra/doco-cd, ghcr.io/kimdre/doco-cd)"
+  ]
+}

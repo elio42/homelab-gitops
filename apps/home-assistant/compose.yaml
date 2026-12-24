@@ -1,7 +1,7 @@
 services:
   home-assistant:
     container_name: home-assistant
-    image: ghcr.io/home-assistant/home-assistant:0.0.0
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae
     volumes:
       - ${CONTAINER_DIR:?}/apps/home-assistant/config:/config:Z
       - /etc/localtime:/etc/localtime:ro
@@ -13,7 +13,7 @@ services:
 
   esphome:
     container_name: home-assistant-esphome
-    image: ghcr.io/esphome/esphome:1.20.4@sha256:f902d78bbea0f465dd485aabc9793ac3d3e24ba4a5b386d7240d9badc4b995c6
+    image: ghcr.io/esphome/esphome:2026.12.2@sha256:fdb7390acb8882e11648b96b1fb40c0dff3955ae49ff3c589e111bec717ca122
     volumes:
       - ${CONTAINER_DIR:?}/apps/home-assistant/esphome:/config:Z
       - /etc/localtime:/etc/localtime:ro

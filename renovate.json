@@ -2,7 +2,29 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigestsToSemver"
+    "helpers:pinGitHubActionDigestsToSemver",
+    "local>elio42/homelab-gitops//apps/bittorrent/renovate",
+    "local>elio42/homelab-gitops//apps/home-assistant/renovate",
+    "local>elio42/homelab-gitops//apps/homepage/renovate",
+    "local>elio42/homelab-gitops//apps/immich/renovate",
+    "local>elio42/homelab-gitops//apps/jellyfin/renovate",
+    "local>elio42/homelab-gitops//apps/media-management/renovate",
+    "local>elio42/homelab-gitops//apps/open-webui/renovate",
+    "local>elio42/homelab-gitops//apps/synapse/renovate",
+    "local>elio42/homelab-gitops//apps/upsnap/renovate",
+    "local>elio42/homelab-gitops//dev/jellyfin-dev/renovate",
+    "local>elio42/homelab-gitops//game-servers/ark-ascended/renovate",
+    "local>elio42/homelab-gitops//game-servers/minecraft-og/renovate",
+    "local>elio42/homelab-gitops//game-servers/minecraft-ready/renovate",
+    "local>elio42/homelab-gitops//game-servers/satisfactory/renovate",
+    "local>elio42/homelab-gitops//game-servers/space-engineers/renovate",
+    "local>elio42/homelab-gitops//infra/authentik/renovate",
+    "local>elio42/homelab-gitops//infra/backup/renovate",
+    "local>elio42/homelab-gitops//infra/doco-cd/renovate",
+    "local>elio42/homelab-gitops//infra/gotify/renovate",
+    "local>elio42/homelab-gitops//infra/npm/renovate",
+    "local>elio42/homelab-gitops//infra/openbao/renovate",
+    "local>elio42/homelab-gitops//infra/samba/renovate"
   ],
   "pinDigests": true,
   "prHourlyLimit": 0,
@@ -10,42 +32,6 @@
   "automergeType": "pr",
   "internalChecksFilter": "flexible",
   "packageRules": [
-    {
-      "description": "Automerge patch and digest updates after 3-day soak period",
-      "matchUpdateTypes": [
-        "patch",
-        "digest"
-      ],
-      "automerge": true,
-      "minimumReleaseAge": "1 days"
-    },
-    {
-      "description": "Automerge minor updates after 7-day soak period",
-      "matchUpdateTypes": [
-        "minor"
-      ],
-      "automerge": true,
-      "minimumReleaseAge": "2 days"
-    },
-    {
-      "description": "Never automerge major updates (always require manual PR review)",
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false
-    },
-    {
-      "description": "Never automerge major and minor updates for critical infrastructure (infra/)",
-      "matchFileNames": [
-        "infra/**"
-      ],
-      "matchUpdateTypes": [
-        "major",
-        "minor"
-      ],
-      "automerge": false,
-      "minimumReleaseAge": null
-    },
     {
       "description": "Immediately pin SHA256 digests directly to main",
       "matchUpdateTypes": [
@@ -62,41 +48,6 @@
       "automerge": true,
       "ignoreTests": true,
       "minimumReleaseAge": null
-    },
-    {
-      "description": "Immich server and machine-learning must share one release: group them and never automerge",
-      "matchPackageNames": [
-        "ghcr.io/immich-app/immich-server",
-        "ghcr.io/immich-app/immich-machine-learning"
-      ],
-      "groupName": "immich",
-      "separateMajorMinor": false,
-      "automerge": false
-    },
-    {
-      "description": "Never automerge the Immich-coupled Postgres image (DB compatibility is release-specific)",
-      "matchPackageNames": [
-        "ghcr.io/immich-app/postgres"
-      ],
-      "automerge": false
-    },
-    {
-      "description": "authentik's Postgres stays on upstream's major/variant (16-alpine): never propose tag updates, only digest refreshes",
-      "matchFileNames": [
-        "infra/authentik/**"
-      ],
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchPackageNames": [
-        "/(^|/)postgres$/"
-      ],
-      "matchUpdateTypes": [
-        "major",
-        "minor",
-        "patch"
-      ],
-      "enabled": false
     }
   ]
 }
